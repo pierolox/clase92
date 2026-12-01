@@ -23,6 +23,9 @@ const conexion = mysql.createPool({
   password: process.env.MYSQLPASSWORD || "",
   waitForConnections: true,
   connectionLimit: 5,
+  // MySQL 8 usa caching_sha2_password; dentro de la red privada de Railway
+  // es seguro permitir que el driver pida la clave pública al servidor.
+  allowPublicKeyRetrieval: true,
 });
 
 // Respuesta con alert + redirección (mismo estilo que tenían los .php)
