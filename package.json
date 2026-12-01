@@ -1,0 +1,21 @@
+{
+  "name": "clase9",
+  "version": "1.0.0",
+  "description": "Academia Triunfadores - sitio con CRUD en Node, Express, EJS y MySQL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "Piero Capcha",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  }
+}

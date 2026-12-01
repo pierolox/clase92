@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <title>Editar cliente</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+    />
+</head>
+
+<body>
+    <header class="mt-4">
+        <h1 class="text-center">EDITAR CLIENTE</h1>
+    </header>
+
+    <main class="my-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="/actualizar" method="post">
+                                <!-- El DNI identifica al cliente y no se puede modificar -->
+                                <input type="hidden" name="dni" value="<%= usuario.dni %>">
+
+                                <label class="form-label">DNI</label>
+                                <input type="text" value="<%= usuario.dni %>" class="form-control mb-3" disabled>
+
+                                <label class="form-label">Nombres</label>
+                                <input type="text" name="nombres" value="<%= usuario.nombres %>" required class="form-control mb-3">
+
+                                <label class="form-label">Correo</label>
+                                <input type="email" name="correo" value="<%= usuario.correo %>" required class="form-control mb-3">
+
+                                <label class="form-label">Celular</label>
+                                <input type="tel" name="celular" value="<%= usuario.celular %>" maxlength="9" required class="form-control mb-4">
+
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn bg-dark text-white flex-fill">GUARDAR CAMBIOS</button>
+                                    <a href="/usuarios" class="btn btn-secondary flex-fill">CANCELAR</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"
+    ></script>
+</body>
+</html>

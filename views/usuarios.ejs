@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <title>Clientes registrados</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+    />
+</head>
+
+<body>
+    <header class="mt-4">
+        <h1 class="text-center">CLIENTES REGISTRADOS</h1>
+        <h2 class="text-center">REGISTRAR USUARIO</h2>
+    </header>
+
+    <form action="/valores" method="post" id="formRegistro">
+        <main class="my-5">
+            <div class="container">
+                <div class="row g-2">
+                    <div class="col-lg-3">
+                        <input type="text" name="dni" placeholder="Coloca tu DNI" maxlength="8" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="text" name="nombres" placeholder="Coloca tus Nombres" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="email" name="correo" placeholder="Coloca tu Correo Electronico" required class="form-control">
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="tel" name="celular" placeholder="Coloca tu Celular" required maxlength="9" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </main>
+        <main>
+            <div class="container">
+                <div class="row g-2">
+                    <div class="col-lg-6">
+                        <button type="submit" class="form-control bg-dark text-white">AGREGAR CLIENTE</button>
+                    </div>
+                    <div class="col-lg-6">
+                        <button type="reset" class="form-control bg-primary text-white">LIMPIAR</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </form>
+
+    <div class="container">
+        <table class="table my-5">
+            <thead class="table-dark">
+                <tr>
+                    <td>DNI</td>
+                    <td>Nombres</td>
+                    <td>Correo</td>
+                    <td>Celular</td>
+                    <td>Acciones</td>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (usuarios.length === 0) { %>
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No hay clientes registrados</td>
+                </tr>
+                <% } %>
+                <% usuarios.forEach(function(usuario) { %>
+                <tr>
+                    <td><%= usuario.dni %></td>
+                    <td><%= usuario.nombres %></td>
+                    <td><%= usuario.correo %></td>
+                    <td><%= usuario.celular %></td>
+                    <td class="d-flex gap-2">
+                        <a href="/editar/<%= encodeURIComponent(usuario.dni) %>" class="btn btn-sm btn-warning">Editar</a>
+                        <form action="/eliminar/<%= encodeURIComponent(usuario.dni) %>" method="post"
+                              onsubmit="return confirm('¿Seguro que deseas eliminar a este cliente?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+
+    <footer></footer>
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"
+    ></script>
+</body>
+</html>
