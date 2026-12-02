@@ -10,11 +10,8 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Archivos estáticos (HTML, css, img, galeria). Solo se expone la carpeta /public.
 app.use(express.static(path.join(__dirname, "public")));
 
-// Conexión a MySQL (Railway entrega estas variables automáticamente).
-// Se usa un pool porque Railway cierra conexiones inactivas.
 const conexion = mysql.createPool({
   host: process.env.MYSQLHOST || "localhost",
   port: process.env.MYSQLPORT || 3306,
@@ -23,12 +20,9 @@ const conexion = mysql.createPool({
   password: process.env.MYSQLPASSWORD || "",
   waitForConnections: true,
   connectionLimit: 5,
-  // MySQL 8 usa caching_sha2_password; dentro de la red privada de Railway
-  // es seguro permitir que el driver pida la clave pública al servidor.
   allowPublicKeyRetrieval: true,
 });
 
-// Respuesta con alert + redirección (mismo estilo que tenían los .php)
 function alertaYRedirigir(res, mensaje, destino) {
   res.send(`
     <script>
@@ -38,12 +32,10 @@ function alertaYRedirigir(res, mensaje, destino) {
   `);
 }
 
-// ---------- PÁGINA PRINCIPAL ----------
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// ---------- LOGIN (antes login.php) ----------
 app.post("/login", (req, res) => {
   const { usuario, password } = req.body;
 
@@ -64,7 +56,6 @@ app.post("/login", (req, res) => {
   );
 });
 
-// ---------- FORMULARIO DE CONTACTO (antes envio.php) ----------
 app.post("/envio", (req, res) => {
   const { nombres, direction, correo, comentarios } = req.body;
 
@@ -81,9 +72,6 @@ app.post("/envio", (req, res) => {
   );
 });
 
-// ================== CRUD DE USUARIOS (tabla info) ==================
-
-// READ - listar usuarios
 app.get("/usuarios", (req, res) => {
   conexion.query("SELECT * FROM info ORDER BY nombres", (error, resultados) => {
     if (error) {
@@ -94,7 +82,6 @@ app.get("/usuarios", (req, res) => {
   });
 });
 
-// CREATE - registrar usuario
 app.post("/valores", (req, res) => {
   const { dni, nombres, correo, celular } = req.body;
 
@@ -114,7 +101,6 @@ app.post("/valores", (req, res) => {
   );
 });
 
-// UPDATE (paso 1) - mostrar formulario de edición con los datos actuales
 app.get("/editar/:dni", (req, res) => {
   conexion.query(
     "SELECT * FROM info WHERE dni = ?",
@@ -132,7 +118,6 @@ app.get("/editar/:dni", (req, res) => {
   );
 });
 
-// UPDATE (paso 2) - guardar los cambios (el DNI identifica el registro)
 app.post("/actualizar", (req, res) => {
   const { dni, nombres, correo, celular } = req.body;
 
@@ -149,7 +134,6 @@ app.post("/actualizar", (req, res) => {
   );
 });
 
-// DELETE - eliminar usuario
 app.post("/eliminar/:dni", (req, res) => {
   conexion.query(
     "DELETE FROM info WHERE dni = ?",
@@ -164,7 +148,6 @@ app.post("/eliminar/:dni", (req, res) => {
   );
 });
 
-// Railway define el puerto en la variable PORT
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("Servidor creado en el puerto " + PORT);
